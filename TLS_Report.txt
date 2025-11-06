@@ -1,0 +1,34 @@
+TLS Report
+Date: 2025-11-06
+Website inspected: www.google.com
+
+1) TLS Handshake Explanation
+ClientHello: The browser (client) starts the connection and sends supported TLS versions, ciphers, and the website name (SNI).
+ServerHello: The website replies, choosing a TLS version and cipher suite to use.
+Certificate: The website sends its digital certificate so the client can verify it’s really “www.google.com.”
+Key Exchange: Both sides exchange public keys and create a shared secret key for this session (no private keys are shared).
+Finished: Both confirm the handshake worked correctly.
+Secure Session: From now on, all data is encrypted using symmetric keys (like AES).
+From your OpenSSL output:
+TLS version: TLS 1.3
+Cipher suite: TLS_AES_256_GCM_SHA384
+Certificate: Issued to www.google.com
+ by Google Trust Services (GTS)
+Certificate valid: Oct 13, 2025 – Jan 5, 2026
+(Details are in google_cert_output.txt)
+
+2) MITM (Man-in-the-Middle) Protection
+TLS protects users from attackers who try to spy or change data. It does this by:
+Certificates: The website shows a trusted certificate verified by a Certificate Authority (CA).
+Authentication: The browser checks if the certificate is valid and matches the website name.
+Encryption: Even if someone captures the traffic, it’s unreadable without the session key.
+Integrity: TLS ensures no one can secretly change messages during transfer.
+Forward Secrecy: Even if a server’s private key leaks later, old sessions stay protected.
+
+3) TLS Use in Websites
+HTTPS = HTTP + TLS: Websites use TLS to secure data like passwords, credit cards, and cookies.
+Confidentiality: All data between browser and site is encrypted.
+Integrity: TLS prevents data from being changed or damaged.
+Authentication: Confirms the website is who it claims to be.
+Performance: TLS 1.3 is faster and safer; browsers reuse sessions to speed things up.
+Best Practice: Always redirect HTTP → HTTPS, use strong keys (RSA 2048-bit or ECC 256-bit), and keep certificates updated.
